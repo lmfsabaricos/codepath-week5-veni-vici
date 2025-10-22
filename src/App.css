@@ -1,0 +1,149 @@
+:root{
+  --bg:#0b0d10;
+  --panel:#2b2f36;
+  --card:#1b1f25;
+  --muted:#b9c2cc;
+  --text:#f2f6fb;
+  --gold:#caa24b;
+  --gold2:#e6c36d;
+  --danger:#d76464;
+  --btn:#3a3f46;
+  --btnText:#e9eef5;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  color:var(--text);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+  background:radial-gradient(1100px 500px at 20% -10%,#182132 0%,var(--bg) 55%) no-repeat fixed;
+}
+
+.container{width:min(1200px,94%);margin:28px auto}
+header h1{text-align:center;margin:6px 0 2px;font-weight:800;letter-spacing:.2px}
+header .sub{font-weight:500;color:var(--muted)}
+.hint{color:var(--muted);margin:0;text-align:center}
+
+.grid{display:grid;grid-template-columns:1fr 320px;gap:22px;align-items:start}
+.history-card{grid-column:1 / -1}
+
+.card{
+  background:var(--card);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.28);
+  padding:18px;
+}
+
+.img-wrap{
+  width:100%;
+  aspect-ratio:4/3;
+  background:#0f1318;
+  border-radius:10px;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+}
+img{width:100%;height:100%;object-fit:cover;display:block}
+
+.skeleton{
+  width:100%;
+  height:100%;
+  background:linear-gradient(90deg,#0f141a 25%,#101720 50%,#0f141a 75%);
+  background-size:200% 100%;
+  animation:shimmer 1.2s infinite;
+}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+.meta{margin-top:12px;display:grid;gap:8px}
+.row{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:12px}
+.label{color:var(--muted);font-weight:600}
+.value{font-weight:600}
+
+.pill{
+  border:none;
+  background:linear-gradient(180deg,var(--gold),var(--gold2));
+  color:#2a2414;
+  border-radius:999px;
+  padding:7px 12px;
+  font-weight:800;
+  cursor:pointer;
+  transition:transform .12s ease,filter .12s ease;
+}
+.pill[disabled]{opacity:.65;cursor:not-allowed}
+.pill.clickable:hover{transform:translateY(-1px);filter:brightness(1.03)}
+
+.actions{margin-top:14px;display:flex;gap:10px;justify-content:center}
+.btn{
+  border:none;
+  background:var(--btn);
+  color:var(--btnText);
+  font-weight:800;
+  padding:10px 16px;
+  border-radius:12px;
+  cursor:pointer;
+  transition:transform .12s ease,filter .12s ease;
+}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn-ghost{
+  background:transparent;
+  color:var(--text);
+  border:1px solid rgba(255,255,255,.18);
+}
+.btn-ghost:hover{background:rgba(255,255,255,.06)}
+
+.error{margin:10px 0 0;color:var(--danger);font-weight:700;text-align:center}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chip{
+  border:none;
+  background:rgba(215,100,100,.18);
+  color:#ffd7d7;
+  padding:6px 10px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:filter .12s ease,transform .12s ease;
+}
+.chip:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.group{margin:10px 0 6px;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+
+.grid>.card:first-child{max-width:620px;margin:0 auto}
+.grid>.card:nth-child(2){
+  background:var(--panel);
+  border-color:rgba(255,255,255,.08);
+  min-height:420px;
+}
+.grid>.card:nth-child(2)h2{margin:0 0 6px}
+.grid>.card:nth-child(2).muted{color:var(--muted);margin:0 0 10px}
+
+.history{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+  gap:12px;
+}
+.thumb{
+  border-radius:10px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.06);
+  transition:transform .15s ease;
+}
+.thumb:hover{transform:scale(1.02)}
+.thumb img{height:110px}
+.thumb .cap{
+  padding:6px 8px;
+  font-size:12px;
+  display:grid;
+  gap:2px;
+  background:rgba(255,255,255,.03);
+}
+.thumb .muted{color:var(--muted)}
+
+.footer{text-align:center;color:var(--muted);margin:18px 0 32px}
+.footer a{color:#9ec3ff;text-decoration:none}
+.footer a:hover{text-decoration:underline}
+
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .grid>.card:first-child{max-width:680px}
+}
